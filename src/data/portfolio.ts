@@ -119,6 +119,17 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/hamsapriyadc27/AIFE',
   },
   {
+    id: 'resumeboost',
+    title: 'ResumeBoost',
+    featured: false,
+    categories: ['AI', 'Web'],
+    description:
+      'AI-powered student resume improvement assistant that evaluates ATS compatibility, scores impact deterministically, matches job descriptions, identifies skill gaps, and supports line-by-line AI rewrites and DOCX export.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Gemini API', 'Supabase'],
+    context: 'Full-Stack Web · Career Readiness',
+    githubUrl: 'https://github.com/hamsapriyadc27/ResumeBoost',
+  },
+  {
     id: 'mind-mesh',
     title: 'MIND MESH',
     featured: false,
