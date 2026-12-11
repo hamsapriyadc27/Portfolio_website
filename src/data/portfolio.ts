@@ -1,3 +1,10 @@
+import fundsparkImg from '../assets/images/project_fundspark_1796960416015.jpg';
+import eyegazeImg from '../assets/images/project_eyegaze_mouse_1796960415427.jpg';
+import resumeboostImg from '../assets/images/project_resumeboost_1796960417821.jpg';
+import mindMeshImg from '../assets/images/project_mind_mesh_1796960417230.jpg';
+import bloomHabitImg from '../assets/images/project_bloom_habit_1796960418681.jpg';
+import microgreenIotImg from '../assets/images/project_microgreen_iot_1796960419408.jpg';
+
 export type ProjectCategory = 'All' | 'AI' | 'Web' | 'Blockchain' | 'Systems/IoT';
 
 export type CertificateCategory = 'All' | 'Hackathons' | 'Courses';
@@ -11,10 +18,13 @@ export interface ProjectItem {
   tech: string[];
   context: string;
   githubUrl: string | null;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export interface SkillGroup {
   id: string;
+  index: string;
   category: string;
   items: string[];
 }
@@ -41,6 +51,9 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/hamsapriya-dc-1568073b1/',
   linkedinHandle: 'hamsapriya-dc',
   location: 'Bengaluru, India',
+  portraitUrl: '/assets/aistudio/image_f1d6ef66.png',
+  resumeUrl: '/assets/aistudio/Hamsapriya_DC_Resume__1__4b2e1238.pdf',
+  resumeFileName: 'Hamsapriya_DC_Resume.pdf',
 };
 
 export const EDUCATION = {
@@ -57,31 +70,37 @@ export const EDUCATION = {
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'languages',
+    index: '01',
     category: 'Languages',
     items: ['Python', 'C', 'JavaScript', 'TypeScript', 'SQL', 'Solidity'],
   },
   {
     id: 'web',
+    index: '02',
     category: 'Web',
     items: ['HTML', 'CSS', 'React', 'Tailwind CSS'],
   },
   {
     id: 'ai-data',
+    index: '03',
     category: 'AI and Data',
     items: ['OpenCV', 'MediaPipe', 'Pandas', 'NumPy', 'Data analysis', 'Data visualization'],
   },
   {
     id: 'blockchain-iot',
+    index: '04',
     category: 'Blockchain and IoT',
     items: ['Smart contracts', 'Hardhat', 'ethers.js', 'ESP32', 'Blynk'],
   },
   {
     id: 'tools',
+    index: '05',
     category: 'Tools',
     items: ['Git', 'GitHub', 'VS Code', 'Google AI Studio', 'Antigravity'],
   },
   {
     id: 'core',
+    index: '06',
     category: 'Core',
     items: ['Data structures and algorithms'],
   },
@@ -106,6 +125,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['Web', 'localStorage'],
     context: 'REVA Web Hackathon · Team of 4',
     githubUrl: null,
+    imageSrc: fundsparkImg,
+    imageAlt: 'Laptop showing an upward crowdfunding chart interface on a dark desk for FundSpark',
   },
   {
     id: 'eyegaze-mouse',
@@ -117,6 +138,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['Python', 'OpenCV', 'MediaPipe'],
     context: 'Computer Vision · Accessibility',
     githubUrl: 'https://github.com/hamsapriyadc27/AIFE',
+    imageSrc: eyegazeImg,
+    imageAlt: 'Macro photograph of a dark precision optical camera lens with cobalt tracking rings for EyeGaze Mouse',
   },
   {
     id: 'resumeboost',
@@ -128,6 +151,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Gemini API', 'Supabase'],
     context: 'Full-Stack Web · Career Readiness',
     githubUrl: 'https://github.com/hamsapriyadc27/ResumeBoost',
+    imageSrc: resumeboostImg,
+    imageAlt: 'Structured editorial paper sheets and fountain pen over a subtle cobalt alignment grid for ResumeBoost',
   },
   {
     id: 'mind-mesh',
@@ -139,6 +164,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['JavaScript', 'Solidity', 'Hardhat', 'ethers.js'],
     context: 'Hackathon Project · Shardeum',
     githubUrl: 'https://github.com/hamsapriyadc27/startup-ai-shardeum-MIND-MESH-',
+    imageSrc: mindMeshImg,
+    imageAlt: 'Isometric interlocking dark titanium hexagonal nodes linked by cobalt fiber pathways for MIND MESH',
   },
   {
     id: 'bloom-habit-tracker',
@@ -150,6 +177,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React', 'TypeScript', 'Google AI Studio'],
     context: 'Web Application',
     githubUrl: 'https://github.com/hamsapriyadc27/Habbit_tracker',
+    imageSrc: bloomHabitImg,
+    imageAlt: 'Young green plant sprout with dew droplets growing in a matte black ceramic planter for Bloom Habit Tracker',
   },
   {
     id: 'smart-microgreen-irrigation',
@@ -161,6 +190,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['ESP32', 'Relay'],
     context: 'University Expo Selection',
     githubUrl: null,
+    imageSrc: microgreenIotImg,
+    imageAlt: 'Lush microgreens in a dark hydroponic tray beside a copper-traced microcontroller board for Smart Microgreen Irrigation System',
   },
 ];
 

@@ -24,9 +24,9 @@ function CertificateCard({
     <button
       type="button"
       onClick={() => onSelect(certificate)}
-      className="group flex h-full flex-col text-left rounded-2xl border border-[#1D2230] bg-[#10131A] p-4 transition-colors duration-150 hover:border-[#3B82F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+      className="group flex h-full flex-col text-left rounded-2xl border border-[#1E2534] bg-[#0D1017] p-4 transition-colors duration-200 hover:border-[#32405C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#1D2230] bg-[#0B0D13]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#1A1F2C] bg-[#080A0F]">
         {!imgError ? (
           <img
             src={certificate.imageSrc}
@@ -34,7 +34,7 @@ function CertificateCard({
             referrerPolicy="no-referrer"
             loading="lazy"
             onError={() => setImgError(true)}
-            className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
@@ -46,8 +46,11 @@ function CertificateCard({
           </div>
         )}
 
-        <span className="absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#08090C]/80 text-[#E5E7EB] opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-          <Maximize2 className="h-4 w-4" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#06070A]/80 text-[#E5E7EB] opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100"
+        >
+          <Maximize2 className="h-4 w-4" />
         </span>
       </div>
 
@@ -66,7 +69,7 @@ function CertificateCard({
           </h3>
         </div>
 
-        <div className="mt-3 border-t border-[#1D2230] pt-3">
+        <div className="mt-3 border-t border-[#1A1F2C] pt-3">
           <p className="text-xs text-[#9CA3AF]">{certificate.issuer}</p>
           <p className="mt-1 font-mono text-xs text-[#60A5FA]">
             {certificate.typeLabel}
@@ -90,7 +93,7 @@ export function CertificatesSection({
   return (
     <section
       id="certificates"
-      className="border-b border-[#1D2230] py-20 sm:py-24"
+      className="border-b border-[#1A1F2C] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -98,7 +101,7 @@ export function CertificatesSection({
             <p className="font-mono text-xs tracking-wide text-[#60A5FA]">
               Hackathons &amp; Credentials
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F3F4F6] text-balance">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6] text-balance">
               Certificates
             </h2>
           </div>
@@ -106,10 +109,15 @@ export function CertificatesSection({
           <div
             role="group"
             aria-label="Filter certificates by type"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#1D2230] bg-[#10131A] p-1"
+            className="flex flex-wrap items-center gap-1 rounded-xl border border-[#1E2534] bg-[#0D1017] p-1"
           >
             {CERTIFICATE_FILTERS.map((category) => {
               const isActive = activeFilter === category;
+              const count =
+                category === 'All'
+                  ? CERTIFICATES.length
+                  : CERTIFICATES.filter((item) => item.category === category)
+                      .length;
               return (
                 <button
                   key={category}
@@ -122,7 +130,14 @@ export function CertificatesSection({
                       : 'text-[#9CA3AF] hover:text-[#F3F4F6]'
                   }`}
                 >
-                  {category}
+                  <span>{category}</span>
+                  <span
+                    className={`ml-1.5 font-mono tabular-nums ${
+                      isActive ? 'text-white/80' : 'text-[#6B7280]'
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
